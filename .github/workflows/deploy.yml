@@ -66,7 +66,7 @@ jobs:
       - name: بناء الموقع
         env:
           SB_URL: ${{ secrets.SB_URL }}
-          SB_KEY: ${{ secrets.SB_KEY }}
+          SB_KEY: ${{ secrets.SB_KEY_V2 }}
         run: node tools/build-site.mjs
       - uses: actions/configure-pages@v5
         with:

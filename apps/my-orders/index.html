@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffd400">
+<title>تطبيق</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1 id="appName">تطبيق</h1>
+    <button id="signOut" class="link" type="button" hidden>خروج</button>
+  </header>
+
+  <section id="authView">
+    <div class="tabs">
+      <button id="tabLogin" class="tab active" type="button">دخول</button>
+      <button id="tabSignup" class="tab" type="button">حساب جديد</button>
+    </div>
+    <form id="authForm" class="card" novalidate>
+      <label for="email">الإيميل</label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required>
+      <label for="password">كلمة السر</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required>
+      <button id="authSubmit" class="btn" type="submit">دخول</button>
+      <p id="authMsg" class="msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="mainView" hidden>
+    <form id="itemForm" class="card" novalidate>
+      <label for="title">العنوان</label>
+      <input id="title" name="title" type="text" maxlength="200" required>
+      <label for="note">تفاصيل (اختياري)</label>
+      <textarea id="note" name="note" rows="3" maxlength="2000"></textarea>
+      <button class="btn" type="submit">إضافة</button>
+      <p id="formMsg" class="msg" role="status" aria-live="polite"></p>
+    </form>
+    <p id="listMsg" class="msg" role="status" aria-live="polite"></p>
+    <ul id="list" class="list"></ul>
+  </section>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

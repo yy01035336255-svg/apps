@@ -49,6 +49,10 @@ jobs:
             git push
           fi
 
+  # ===== وجهة النشر (المكان الوحيد اللي بيتغيّر) =====
+  # كل الموقع بيتجمّع في _site، والنشر كله في الـjob ده.
+  # لو هننقل على استضافة تانية: استبدل الخطوات من configure-pages لحد deploy-pages
+  # بس (رفع _site على الاستضافة الجديدة). القالب والمولّد مش بيتلمسوا.
   deploy:
     needs: generate
     if: always() && needs.generate.result != 'failure' && needs.generate.result != 'cancelled'

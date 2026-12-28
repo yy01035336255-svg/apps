@@ -1,0 +1,78 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      app_name:
+        description: "اسم التطبيق بالعربي"
+        required: true
+        type: string
+      slug:
+        description: "اللينك بالإنجليزي (اختياري)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: توليد التطبيق
+        env:
+          APP_NAME: ${{ inputs.app_name }}
+          APP_SLUG: ${{ inputs.slug }}
+        run: node tools/new-app.mjs --name "$APP_NAME" --slug "$APP_SLUG"
+      - name: حفظ التطبيق في المستودع
+        run: |
+          git config user.name "app-factory"
+          git config user.email "app-factory@users.noreply.github.com"
+          git add apps
+          if git diff --cached --quiet; then
+            echo "مفيش تغيير"
+          else
+            git commit -m "app: ${{ inputs.app_name }}"
+            git push
+          fi
+
+  deploy:
+    needs: generate
+    if: always() && needs.generate.result != 'failure' && needs.generate.result != 'cancelled'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: بناء الموقع
+        env:
+          SB_URL: ${{ secrets.SB_URL }}
+          SB_KEY: ${{ secrets.SB_KEY }}
+        run: node tools/build-site.mjs
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

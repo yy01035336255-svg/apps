@@ -60,6 +60,14 @@ const home = fs.readFileSync(path.join(ROOT, "site", "home.html"), "utf8").repla
 fs.writeFileSync(path.join(SITE, "index.html"), home, "utf8");
 fs.writeFileSync(path.join(SITE, ".nojekyll"), "", "utf8");
 
+/* القالب: بيتنسخ زي ما هو عشان الفهرس يوصله */
+const TPL = path.join(ROOT, "template");
+if (fs.existsSync(TPL)) copyDir(TPL, path.join(SITE, "template"));
+
+/* نسخة احتياطية من متجر التطبيقات الكبير — بتتنشر في جذر الموقع */
+const STORE = path.join(ROOT, "site", "store.html");
+if (fs.existsSync(STORE)) fs.copyFileSync(STORE, path.join(SITE, "store.html"));
+
 for (const app of apps) {
   const from = path.join(APPS, app.slug);
   const to = path.join(SITE, "apps", app.slug);

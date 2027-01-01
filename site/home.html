@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffd400">
+<meta name="theme-color" content="#fff">
 <title>مصنع البرامج</title>
 <style>
-  :root{--yellow:#ffd400;--ink:#111;--muted:#5a5a5a;--bg:#fff}
+  :root{--ink:#111;--muted:#5a5850;--line:#e6e2d6;--bg:#fff}
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif}
   .wrap{max-width:420px;margin:0 auto;padding:16px}
   @media (max-width:380px){.wrap{padding:12px}}
   h1{font-size:20px;margin:0 0 4px}
-  .top{border-bottom:3px solid var(--yellow);padding-bottom:10px;margin-bottom:14px}
+  .top{border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:14px}
   .sub{margin:0;font-size:13px;color:var(--muted);line-height:1.6}
   .list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-  .app a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);border:1px solid var(--ink);border-right:6px solid var(--yellow);border-radius:8px;padding:12px}
+  .app a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-right:6px solid var(--ink);border-radius:8px;padding:12px}
   .app .name{font-weight:700;font-size:15px}
   .app .meta{font-size:12px;color:var(--muted);direction:ltr;text-align:right}
   .empty{font-size:13px;color:var(--muted);border:1px dashed #bbb;border-radius:8px;padding:12px}
@@ -30,6 +30,7 @@
   </header>
   <ul class="list">
 <!--APPS-->
+      <li class="app"><a href="template/index.html"><span class="name">القالب الأساسي</span><span class="meta">template/index.html</span></a></li>
   </ul>
   <footer>التطبيقات كلها على نفس القالب. أي تطبيق جديد بيتضاف هنا لوحده بعد النشر.</footer>
 </div>
